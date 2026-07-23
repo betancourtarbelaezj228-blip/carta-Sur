@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+
+<title>Para mi suricata ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+:root{
+
+--cover1:#7e1943;
+--cover2:#55122f;
+--gold:#dfc06f;
+--paper:#f8f0df;
+--paper2:#efe2c9;
+--text:#4a3b30;
+
+}
+
+html,body{
+
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:Georgia,serif;
+
+background:
+radial-gradient(circle at top,#3d2956,#18141f 70%);
+
+}
+
+body{
+
+display:flex;
+justify-content:center;
+align-items:center;
+perspective:2600px;
+
+}
+
+#stars{
+
+position:fixed;
+inset:0;
+
+}
+
+.star{
+
+position:absolute;
+background:white;
+border-radius:50%;
+opacity:.6;
+animation:twinkle linear infinite;
+
+}
+
+@keyframes twinkle{
+
+0%,100%{
+opacity:.15;
+transform:scale(.7);
+}
+
+50%{
+opacity:1;
+transform:scale(1.3);
+}
+
+}
+
+.desk{
+
+position:absolute;
+
+bottom:-18vh;
+
+width:180vw;
+
+height:40vh;
+
+background:
+linear-gradient(#69472f,#4d3423);
+
+transform:rotate(-3deg);
+
+}
+
+.lamp{
+
+position:absolute;
+
+top:-30vh;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:100vw;
+
+height:90vh;
+
+background:
+radial-gradient(circle,
+rgba(255,231,180,.30),
+transparent 70%);
+
+filter:blur(20px);
+
+pointer-events:none;
+
+}
+
+#book{
+
+position:relative;
+
+width:min(92vw,420px);
+
+height:min(84vh,720px);
+
+transform-style:preserve-3d;
+
+}
+
+.paperStack{
+
+position:absolute;
+
+right:-8px;
+
+top:8px;
+
+bottom:8px;
+
+width:16px;
+
+background:
+
+repeating-linear-gradient(
+
+to bottom,
+
+#fff,
+
+#fff 2px,
+
+#ece4d6 3px,
+
+#ece4d6 4px
+
+);
+
+border-radius:0 12px 12px 0;
+
+box-shadow:0 0 10px rgba(0,0,0,.15);
+
+}
+
+.backCover{
+
+position:absolute;
+
+inset:0;
+
+background:
+linear-gradient(140deg,#5b1432,#421022);
+
+border-radius:18px;
+
+transform:translateZ(-8px);
+
+box-shadow:
+0 35px 90px rgba(0,0,0,.45);
+
+}
+
+.frontCover{
+
+position:absolute;
+
+inset:0;
+
+background:
+linear-gradient(145deg,var(--cover1),var(--cover2));
+
+border-radius:18px;
+
+transform-origin:left center;
+
+transform-style:preserve-3d;
+
+transition:1.6s cubic-bezier(.2,.8,.2,1);
+
+box-shadow:
+0 40px 90px rgba(0,0,0,.45);
+
+overflow:hidden;
+
+cursor:pointer;
+
+z-index:50;
+
+}
+
+.frontCover.open{
+
+transform:
+
+rotateY(-170deg);
+
+}
+
+.frontCover::before{
+
+content:"";
+
+position:absolute;
+
+inset:15px;
+
+border:2px solid rgba(255,235,190,.35);
+
+border-radius:12px;
+
+}
+
+.frontCover::after{
+
+content:"";
+
+position:absolute;
+
+left:-35%;
+
+top:-30%;
+
+width:60%;
+
+height:170%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.18),
+
+transparent
+
+);
+
+transform:rotate(20deg);
+
+animation:shine 6s linear infinite;
+
+}
+
+@keyframes shine{
+
+to{
+
+left:170%;
+
+}
+
+}
+
+.coverBack{
+
+position:absolute;
+
+inset:0;
+
+background:
+
+linear-gradient(var(--paper),var(--paper2));
+
+transform:
+
+rotateY(180deg);
+
+backface-visibility:hidden;
+
+border-radius:18px;
+
+}
+
+.spine{
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+bottom:0;
+
+width:22px;
+
+background:
+
+linear-gradient(to right,
+
+rgba(255,255,255,.12),
+
+rgba(0,0,0,.25));
+
+}
+
+.ribbon{
+
+position:absolute;
+
+right:40px;
+
+top:-8px;
+
+width:18px;
+
+height:150px;
+
+background:
+linear-gradient(#f6e6af,#d6af58);
+
+border-radius:0 0 8px 8px;
+
+}
+
+.title{
+
+position:absolute;
+
+top:28%;
+
+width:100%;
+
+padding:0 30px;
+
+text-align:center;
+
+color:white;
+
+}
+
+.title h1{
+
+font-size:2.6rem;
+
+line-height:1.15;
+
+text-shadow:0 5px 18px rgba(0,0,0,.4);
+
+}
+
+.title p{
+
+margin-top:25px;
+
+font-size:1rem;
+
+color:#ffe5ef;
+
+}
+
+.coverHeart{
+
+font-size:48px;
+
+margin-top:25px;
+
+animation:beat 1.6s infinite;
+
+}
+
+@keyframes beat{
+
+0%,100%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.15);
+
+}
+
+}
+
+.pages{
+
+position:absolute;
+
+inset:0;
+
+border-radius:18px;
+
+overflow:hidden;
+
+background:
+
+linear-gradient(var(--paper),var(--paper2));
+
+display:block;
+
+}
+
+.page{
+
+position:absolute;
+
+inset:0;
+
+padding:48px 34px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+background:
+
+linear-gradient(180deg,
+
+rgba(255,255,255,.22),
+
+transparent 25%),
+
+linear-gradient(var(--paper),var(--paper2));
+
+opacity:0;
+
+pointer-events:none;
+
+transform:
+
+translateX(35px)
+
+rotateY(-8deg);
+
+transition:
+
+1s cubic-bezier(.2,.8,.2,1);
+
+}
+
+.page.active{
+
+opacity:1;
+
+pointer-events:auto;
+
+transform:none;
+
+}
+
+.page::before{
+
+content:"";
+
+position:absolute;
+
+left:22px;
+
+top:24px;
+
+bottom:24px;
+
+width:2px;
+
+background:
+
+rgba(80,60,40,.08);
+
+}
+
+.page::after{
+
+content:"";
+
+position:absolute;
+
+right:0;
+
+top:0;
+
+width:85px;
+
+height:85px;
+
+background:
+
+linear-gradient(
+
+135deg,
+
+rgba(255,255,255,.85),
+
+transparent
+
+);
+
+clip-path:polygon(100% 0,0 0,100% 100%);
+
+opacity:.55;
+
+}
+
+.page h2{
+
+font-size:2rem;
+
+color:#563f31;
+
+margin-bottom:26px;
+
+line-height:1.2;
+
+animation:title .8s;
+
+}
+
+@keyframes title{
+
+from{
+
+opacity:0;
+
+letter-spacing:8px;
+
+transform:translateY(-20px);
+
+}
+
+to{
+
+opacity:1;
+
+letter-spacing:0;
+
+transform:none;
+
+}
+
+}
+
+.page p{
+
+max-width:310px;
+
+font-size:1.1rem;
+
+line-height:2;
+
+color:#665548;
+
+animation:textFade 1.2s;
+
+}
+
+@keyframes textFade{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+.planetList{
+
+display:flex;
+
+flex-direction:column;
+
+gap:18px;
+
+margin-top:10px;
+
+font-size:1.1rem;
+
+color:#5c4a3d;
+
+}
+
+.planetItem{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+}
+
+.planet{
+
+width:18px;
+
+height:18px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(circle at 30% 30%,
+
+#fff6d2,
+
+#7aa4ff 45%,
+
+#5644b7);
+
+box-shadow:
+
+0 0 12px rgba(122,164,255,.5);
+
+}
+
+.next{
+
+margin-top:45px;
+
+padding:14px 38px;
+
+border:none;
+
+border-radius:999px;
+
+background:
+
+linear-gradient(135deg,#8c1d46,#621230);
+
+color:white;
+
+font-size:1rem;
+
+letter-spacing:.5px;
+
+box-shadow:
+
+0 12px 28px rgba(120,20,50,.35);
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.next:active{
+
+transform:scale(.95);
+
+}
+
+.counter{
+
+position:absolute;
+
+bottom:22px;
+
+right:24px;
+
+font-size:.85rem;
+
+opacity:.45;
+
+}
+
+.spark{
+
+position:absolute;
+
+width:3px;
+
+height:3px;
+
+border-radius:50%;
+
+background:#fff;
+
+box-shadow:0 0 12px #fff;
+
+animation:rise linear infinite;
+
+}
+
+@keyframes rise{
+
+from{
+
+transform:translateY(0);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+to{
+
+transform:translateY(-120px);
+
+opacity:0;
+
+}
+
+}
+
+.finalHeart{
+
+font-size:88px;
+
+margin:18px 0;
+
+animation:beat 1.5s infinite;
+
+filter:drop-shadow(0 0 18px rgba(255,60,120,.4));
+
+}
+
+.signature{
+
+margin-top:26px;
+
+font-style:italic;
+
+opacity:.7;
+
+}
+
+.small{
+
+font-size:.92rem;
+
+opacity:.65;
+
+margin-top:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="lamp"></div>
+
+<div class="desk"></div>
+
+<div id="book">
+
+<div class="backCover"></div>
+
+<div class="paperStack"></div>
+
+<div class="frontCover" id="cover">
+
+<div class="coverBack"></div>
+
+<div class="spine"></div>
+
+<div class="ribbon"></div>
+
+<div class="title">
+
+<h1>
+
+Para mi<br>
+
+suricata ❤️
+
+</h1>
+
+<p>
+
+Toca este libro.<br>
+
+Hay algo que quiero decirte.
+
+</p>
+
+<div class="coverHeart">
+
+❤️
+
+</div>
+
+</div>
+
+</div>
+
+<div class="pages" id="pages">
+
+<section class="page active">
+
+<h2>
+
+¿Cuánto te amo?
+
+</h2>
+
+<p>
+
+Es una pregunta difícil.
+
+<br><br>
+
+Porque ninguna palabra,
+
+ningún número,
+
+ni siquiera este pequeño libro
+
+puede responderla completamente.
+
+</p>
+
+<button class="next">
+
+Comenzar →
+
+</button>
+
+<div class="counter">
+
+1 / 10
+
+</div>
+
+</section>
+
+<section class="page">
+
+<h2>
+
+Todo comenzó...
+
+</h2>
+
+<p>
+
+No sé si aquel día imaginabas
+
+lo importante que llegarías a ser para mí.
+
+<br><br>
+
+Pero hoy puedo decir,
+
+sin ninguna duda,
+
+que te convertiste en
+
+<b>mi persona favorita.</b>
+
+</p>
+
+<button class="next">
+
+Siguiente →
+
+</button>
+
+<div class="counter">
+
+2 / 10
+
+</div>
+
+</section>
+
+<section class="page">
+
+<h2>
+
+Lo que más me gusta de ti
+
+</h2>
+
+<div class="planetList">
+
+<div class="planetItem">
+
+<div class="planet"></div>
+
+<div>Tu sonrisa.</div>
+
+</div>
+
+<div class="planetItem">
+
+<div class="planet"></div>
+
+<div>Tu forma de hablar.</div>
+
+</div>
+
+<div class="planetItem">
+
+<div class="planet"></div>
+
+<div>Lo mucho que combinamos juntos.</div>
+
+</div>
+
+<div class="planetItem">
+
+<div class="planet"></div>
+
+<div>Tu manera de hacerme reír.</div>
+
+</div>
+
+<div class="planetItem">
+
+<div class="planet"></div>
+
+<div>Lo increíble que eres.</div>
+
+</div>
+
+</div>
+
+<button class="next">
+
+Siguiente →
+
+</button>
+
+<div class="counter">
+
+3 / 10
+
+</div>
+
+</section>
+
+<section class="page">
+
+<h2>
+
+Hay personas especiales...
+
+</h2>
+
+<p>
+
+Que llegan a nuestras vidas,
+
+dejan recuerdos bonitos
+
+y después continúan su camino.
+
+<br><br>
+
+Pero muy pocas
+
+consiguen convertirse
+
+en un hogar.
+
+</p>
+
+<button class="next">
+
+Siguiente →
+
+</button>
+
+<div class="counter">
+
+4 / 10
+
+</div>
+
+</section>
+
+<section class="page">
+
+<h2>
+
+Y luego estás tú...
+
+</h2>
+
+<p>
+
+No eres perfecta.
+
+<br><br>
+
+Y yo tampoco.
+
+<br><br>
+
+Pero quizás eso sea
+
+lo más bonito de todo.
+
+<br><br>
+
+Porque, poco a poco,
+
+con cada risa,
+
+cada conversación,
+
+cada abrazo
+
+y cada momento compartido...
+
+<br><br>
+
+hemos empezado a construir
+
+un pequeño universo
+
+que nunca antes había existido.
+
+Uno donde siempre quiero quedarme contigo.
+
+</p>
+
+<button class="next">
+
+Siguiente →
+
+</button>
+
+<div class="counter">
+
+5 / 10
+
+</div>
+
+</section>
+
+<section class="page">
+
+<h2>
+
+Gracias...
+
+</h2>
+
+<p>
+
+Gracias por escucharme.
+
+<br><br>
+
+Gracias por acompañarme.
+
+<br><br>
+
+Gracias por hacerme reír.
+
+<br><br>
+
+Gracias por hacer que incluso
+
+los días más normales
+
+se sientan especiales.
+
+<br><br>
+
+Y sobre todo...
+
+<br><br>
+
+Gracias por existir.
+
+</p>
+
+<button class="next">
+
+Siguiente →
+
+</button>
+
+<div class="counter">
+
+6 / 10
+
+</div>
+
+</section>
+
+<section class="page">
+
+<h2>
+
+Una pequeña promesa...
+
+</h2>
+
+<p>
+
+Prometo intentar
+
+hacerte sonreír
+
+siempre que pueda.
+
+<br><br>
+
+Estar para ti
+
+cuando me necesites.
+
+<br><br>
+
+Celebrar tus alegrías.
+
+<br><br>
+
+Y recordarte siempre
+
+lo increíble
+
+que eres.
+
+</p>
+
+<button class="next">
+
+Siguiente →
+
+</button>
+
+<div class="counter">
+
+7 / 10
+
+</div>
+
+</section>
+
+<section class="page">
+
+<h2>
+
+Nunca olvides esto...
+
+</h2>
+
+<div style="font-size:95px;margin:18px 0;animation:beat 1.5s infinite;">
+
+🦦
+
+</div>
+
+<p style="font-size:1.45rem;line-height:1.5;">
+
+<b>
+
+Eres mi suricata ❤️
+
+</b>
+
+</p>
+
+<button class="next">
+
+Siguiente →
+
+</button>
+
+<div class="counter">
+
+8 / 10
+
+</div>
+
+</section>
+
+<section class="page">
+
+<h2>
+
+Para ti...
+
+</h2>
+
+<p>
+
+Sara...
+
+<br><br>
+
+Desde que llegaste a mi vida,
+
+descubrí que el lugar
+
+donde realmente quiero estar
+
+no depende de un sitio.
+
+<br><br>
+
+Depende de ti.
+
+<br><br>
+
+Porque contigo,
+
+hasta los días más sencillos
+
+se sienten como el lugar
+
+al que siempre quiero volver.
+
+</p>
+
+<button class="next">
+
+Siguiente →
+
+</button>
+
+<div class="counter">
+
+9 / 10
+
+</div>
+
+</section>
+
+<section class="page">
+
+
+
+<div class="finalHeart">
+
+❤️
+
+</div>
+
+<p style="font-size:1rem;line-height:1.8;max-width:290px;">
+
+No cabe en este libro.
+
+<br><br>
+
+No cabe en las palabras.
+
+<br><br>
+
+Y probablemente jamás
+
+encuentre una forma perfecta
+
+de demostrarte
+
+todo lo que siento.
+
+<br><br>
+
+Pero quiero
+
+que nunca olvides esto.
+
+</p>
+
+<p style="margin-top:18px;font-size:1.25rem;color:#8b2147;line-height:1.6;">
+
+<b>
+
+Mi amor por ti, Sara.
+
+</b>
+
+<br><br>
+
+Porque recuerda...
+
+<br>
+
+<b>
+
+Eres mi suricata.
+
+</b>
+
+</p>
+
+<div class="signature">
+
+Con todo mi cariño, Jhonatan.
+
+<br><br>
+
+
+
+</div>
+
+<div class="counter">
+
+10 / 10
+
+</div>
+
+</section>
+
+</div>
+
+<div class="backCover" id="backCover">
+
+<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;color:#ffe7ef;">
+
+<div style="font-size:55px;">❤️</div>
+
+<h2 style="margin-top:25px;font-weight:normal;">
+
+Para mi suricata
+
+</h2>
+
+<p style="margin-top:18px;opacity:.85;">
+
+Con todo mi amor.
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const cover=document.getElementById("cover");
+const pages=document.getElementById("pages");
+const back=document.getElementById("backCover");
+
+const pageList=document.querySelectorAll(".page");
+const buttons=document.querySelectorAll(".next");
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<180;i++){
+
+const s=document.createElement("div");
+
+s.className="star";
+
+const size=Math.random()*2.5+1;
+
+s.style.width=size+"px";
+
+s.style.height=size+"px";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.animationDuration=(2+Math.random()*5)+"s";
+
+stars.appendChild(s);
+
+}
+
+for(let i=0;i<45;i++){
+
+const p=document.createElement("div");
+
+p.className="spark";
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.bottom=(-Math.random()*120)+"px";
+
+p.style.animationDuration=(7+Math.random()*8)+"s";
+
+p.style.animationDelay=(-Math.random()*10)+"s";
+
+document.body.appendChild(p);
+
+}
+
+cover.onclick=()=>{
+
+cover.classList.add("open");
+
+setTimeout(()=>{
+
+pages.style.opacity=1;
+
+},250);
+
+};
+
+let current=0;
+
+buttons.forEach(btn=>{
+
+btn.onclick=()=>{
+
+if(current>=pageList.length-1){
+
+finishBook();
+
+return;
+
+}
+
+pageList[current].classList.remove("active");
+
+current++;
+
+pageList[current].classList.add("active");
+
+};
+
+});
+
+function finishBook(){
+
+pageList[current].classList.remove("active");
+
+pages.style.transition="1.2s";
+
+pages.style.opacity="0";
+
+setTimeout(()=>{
+
+cover.style.display="block";
+
+cover.classList.remove("open");
+
+setTimeout(()=>{
+
+cover.style.pointerEvents="none";
+
+const msg=document.createElement("div");
+
+msg.style.position="absolute";
+
+msg.style.inset="0";
+
+msg.style.display="flex";
+
+msg.style.justifyContent="center";
+
+msg.style.alignItems="center";
+
+msg.style.flexDirection="column";
+
+msg.style.color="white";
+
+msg.style.textAlign="center";
+
+msg.style.animation="title 1.5s";
+
+msg.innerHTML=`
+
+<div style="font-size:70px;">❤️</div>
+
+<h2 style="margin-top:20px;font-size:2.2rem;">
+
+Para mi suricata
+
+</h2>
+
+<p style="margin-top:20px;opacity:.9;">
+
+Gracias por leer esta pequeña historia.
+
+</p>
+
+`;
+
+document.getElementById("book").appendChild(msg);
+
+},1500);
+
+},900);
+
+}
+
+</script>
+
+</body>
+
+</html>
